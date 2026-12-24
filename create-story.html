@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Story | KathaVerse</title>
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/create-story.css?v=4">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <a href="writer-dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="create-container">
+
+        <!-- PAGE HEADER -->
+        <div class="create-header">
+            <h1>Create Your Story</h1>
+            <p>
+                Share your thoughts, knowledge and creativity
+                with the KathaVerse community.
+            </p>
+        </div>
+
+        <!-- STORY FORM -->
+        <form class="create-form" id="createStoryForm">
+
+            <!-- STORY TITLE -->
+            <div class="form-group">
+                <label for="storyTitle">Story Title *</label>
+
+                <input
+                    type="text"
+                    id="storyTitle"
+                    placeholder="Enter your story title"
+                    required
+                    maxlength="100"
+                >
+            </div>
+
+            <!-- CATEGORY -->
+            <div class="form-group">
+                <label for="storyCategory">Select Category *</label>
+
+                <select id="storyCategory" required>
+                    <option value="">Choose a category</option>
+                    <option value="College Life">College Life Experiences</option>
+                    <option value="Poems & Kavita">Poems & Kavita</option>
+                    <option value="Educational">Educational Stories</option>
+                    <option value="Inspirational">Inspirational Stories</option>
+                    <option value="Technology">Science & Technology</option>
+                    <option value="Short Stories">Short Stories</option>
+                    <option value="Comedy">Comedy & Funny Experiences</option>
+                    <option value="Social Awareness">Social Awareness</option>
+                    <option value="Real Life">Real-Life Experiences</option>
+                    <option value="Biography">Biography</option>
+                </select>
+            </div>
+
+            <!-- COVER IMAGE -->
+            <div class="form-group">
+
+                <label for="storyCover">Upload Cover Image</label>
+
+                <input
+                    type="file"
+                    id="storyCover"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <p class="form-hint">
+                    JPG, PNG or WEBP. Maximum 1 MB.
+                </p>
+
+                <div
+                    id="coverPreviewContainer"
+                    class="cover-preview-container"
+                    hidden
+                >
+                    <img id="coverPreview" alt="Story cover preview">
+
+                    <button
+                        type="button"
+                        id="removeCover"
+                        class="remove-cover"
+                    >
+                        Remove Image
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="form-group">
+
+                <label for="storyDescription">
+                    Short Description *
+                </label>
+
+                <textarea
+                    id="storyDescription"
+                    placeholder="Write a short introduction about your story..."
+                    required
+                    maxlength="500"
+                ></textarea>
+
+            </div>
+
+            <!-- STORY PARTS -->
+            <section class="parts-section">
+
+                <div class="parts-heading">
+
+                    <div>
+                        <h2>📚 Story Parts / Chapters</h2>
+                        <p>Add your story chapter by chapter.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="addPartButton"
+                        class="add-part-btn"
+                    >
+                        + Add New Part
+                    </button>
+
+                </div>
+
+                <!-- DYNAMIC PARTS -->
+                <div id="partsContainer"></div>
+
+                <!-- PART COUNT -->
+                <p class="part-count" id="partCount">
+                    Total Parts: 0
+                </p>
+
+            </section>
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="form-btn draft-btn"
+                    id="saveDraft"
+                >
+                    Save as Draft
+                </button>
+
+                <button
+                    type="submit"
+                    class="form-btn publish-btn"
+                >
+                    Publish Story →
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/data.js"></script>
+    <script src="js/create-story.js"></script>
+
+</body>
+</html>

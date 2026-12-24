@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KathaVerse | Your Thoughts. Your Words. Your Universe.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/home-dynamic.css">
+</head>
+
+<body>
+    
+<!-- =========================================
+     KATHAVERSE PREMIUM INTRO
+========================================= -->
+
+<div id="kathaverse-intro">
+
+    <div class="intro-bg">
+        <canvas id="intro-particles"></canvas>
+        <div class="intro-orb orb-one"></div>
+        <div class="intro-orb orb-two"></div>
+        <div class="intro-stars"></div>
+    </div>
+
+    <div class="intro-content">
+
+        <!-- OPEN BOOK -->
+        <div class="book-scene">
+
+            <div class="book-glow"></div>
+
+            <div class="open-book">
+
+                <div class="book-page book-left">
+                    <div class="page-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="book-page book-right">
+                    <div class="page-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="book-spine"></div>
+
+            </div>
+
+            <!-- ORIGINAL K LOGO -->
+            <div class="book-logo-reveal">
+                <div class="original-k-logo">
+                    <span>K</span>
+                </div>
+            </div>
+
+            <div class="book-sparkles">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+
+        </div>
+
+        <!-- BRAND NAME -->
+        <div class="intro-brand">
+
+            <h1 class="brand-name">
+                <span>KATHA</span><span class="brand-highlight">VERSE</span>
+            </h1>
+
+            <div class="brand-line"></div>
+
+            <p class="brand-tagline">
+                <span>Your Thoughts.</span>
+                <span>Your Words.</span>
+                <span>Your Universe.</span>
+            </p>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="intro-actions">
+
+            <button id="enter-kathaverse" class="enter-btn">
+                <span>Enter KathaVerse</span>
+                <span class="enter-arrow">→</span>
+            </button>
+
+            <button id="skip-intro" class="skip-btn">
+                Skip Intro
+            </button>
+
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="intro-progress">
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+            <span>WELCOME TO YOUR UNIVERSE</span>
+        </div>
+
+    </div>
+
+    <div class="intro-footer">
+        A WORLD OF STORIES & CREATIVITY
+    </div>
+
+</div>
+
+<!-- END KATHAVERSE INTRO -->
+
+    
+
+<div id="app">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html">Categories</a>
+                <a href="community.html">Community</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <div id="guestActions">
+                    <a href="login.html" class="login-btn">Log In</a>
+                    <a href="register.html" class="primary-btn">Join KathaVerse</a>
+                </div>
+
+                <div id="loggedInActions" hidden>
+                    <details class="user-dropdown">
+
+                        <summary class="user-profile">
+                            <span class="user-avatar" id="navUserAvatar">U</span>
+                            <span id="navUserName">User</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </summary>
+
+                        <div class="user-dropdown-menu">
+
+                            <div class="dropdown-user-info">
+                                <strong id="dropdownUserName">User</strong>
+                                <small id="dropdownUserEmail">user@email.com</small>
+                            </div>
+
+                            <a href="index.html">🏠 Home</a>
+                            <a href="explore.html">📚 Explore Stories</a>
+                            <a href="bookmarks.html">🔖 My Bookmarks</a>
+                            <a href="my-likes.html">❤️ My Likes</a>
+                            <a href="writer-dashboard.html">✍️ Writer Dashboard</a>
+
+                            <button type="button" id="logoutButton">
+                                ↪ Logout
+                            </button>
+
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">A WORLD OF STUDENT CREATIVITY</span>
+
+                    <h1>
+                        Every Student Has
+                        <span>A Story to Tell.</span>
+                    </h1>
+
+                    <p>
+                        Discover inspiring stories, meaningful poems,
+                        campus experiences and creative ideas written
+                        by students like you.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="explore.html" class="primary-btn">
+                            Explore Stories →
+                        </a>
+
+                        <a href="register.html" class="outline-btn">
+                            Start Writing
+                        </a>
+
+                    </div>
+
+                    <div class="hero-stats">
+
+                        <div>
+                            <h3>500+</h3>
+                            <p>Stories</p>
+                        </div>
+
+                        <div>
+                            <h3>200+</h3>
+                            <p>Student Writers</p>
+                        </div>
+
+                        <div>
+                            <h3>25+</h3>
+                            <p>Colleges</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-image-card">
+                        <div class="book-symbol">✦</div>
+                        <p class="image-label">THE POWER OF WORDS</p>
+                        <h2>Your imagination<br>has no limits.</h2>
+                        <span>Read. Write. Inspire.</span>
+                    </div>
+
+                    <div class="floating-note note-one">
+                        ✍️ Write your story
+                    </div>
+
+                    <div class="floating-note note-two">
+                        📖 Discover new ideas
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
+                    <h2>Discover Categories</h2>
+                </div>
+
+                <a href="categories.html" class="text-link">
+                    View All →
+                </a>
+
+            </div>
+
+            <div class="category-grid">
+
+                <a href="explore.html" class="category-card">
+                    <span>📝</span>
+                    <h3>Poems & Kavita</h3>
+                    <p>Words that express ideas</p>
+                </a>
+
+                <a href="explore.html" class="category-card">
+                    <span>🎓</span>
+                    <h3>College Life</h3>
+                    <p>Memories beyond classrooms</p>
+                </a>
+
+                <a href="explore.html" class="category-card">
+                    <span>💡</span>
+                    <h3>Inspirational</h3>
+                    <p>Ideas that motivate</p>
+                </a>
+
+                <a href="explore.html" class="category-card">
+                    <span>🔬</span>
+                    <h3>Science & Technology</h3>
+                    <p>Explore knowledge</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- MAIN FEATURED STORY -->
+        <section class="section home-main-featured">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">STORY OF THE DAY</span>
+                        <h2>Main Featured Story</h2>
+                    </div>
+
+                    <span class="home-featured-label">
+                        ✦ KathaVerse Pick
+                    </span>
+
+                </div>
+
+                <div id="mainFeaturedStory">
+
+                    <p>Loading main story...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRENDING STORIES -->
+        <section class="section home-trending-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">POPULAR IN OUR COMMUNITY</span>
+                        <h2>Trending Stories 🔥</h2>
+                    </div>
+
+                    <a href="explore.html" class="text-link">
+                        Explore All →
+                    </a>
+
+                </div>
+
+                <div class="home-trending-grid" id="trendingStories">
+
+                    <p>Loading trending stories...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURED STORIES -->
+        <section class="section featured-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">HANDPICKED FOR YOU</span>
+                        <h2>Featured Stories</h2>
+                    </div>
+
+                    <a href="explore.html" class="text-link">
+                        Explore All →
+                    </a>
+
+                </div>
+
+                <div class="story-grid" id="featuredStories">
+
+                    <p>Loading featured stories...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WRITER CTA -->
+        <section class="writer-cta container">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR CREATIVE JOURNEY STARTS HERE
+                </span>
+
+                <h2>Have Something to Share?</h2>
+
+                <p>
+                    Turn your thoughts into words. Publish your first
+                    story and inspire other students.
+                </p>
+
+            </div>
+
+            <a href="register.html" class="primary-btn">
+                Become a Writer →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <p>Your Thoughts. Your Words. Your Universe.</p>
+
+            <p class="copyright">
+                © 2026 KathaVerse. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/data.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/main.js"></script>
+<!-- CINEMATIC INTRO -->
+<script src="js/intro.js"></script>
+</body>
+</html>

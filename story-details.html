@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Story Details | KathaVerse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/story-details.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html">Categories</a>
+                <a href="community.html">Community</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <!-- GUEST USER -->
+                <div id="guestActions">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-primary">Start Writing</a>
+                </div>
+
+                <!-- LOGGED IN USER -->
+                <div id="loggedInActions" hidden>
+
+                    <details class="user-dropdown">
+
+                        <summary class="user-profile">
+                            <span class="user-avatar" id="navUserAvatar">U</span>
+                            <span id="navUserName">User</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </summary>
+
+                        <div class="user-dropdown-menu">
+
+                            <div class="dropdown-user-info">
+                                <strong id="dropdownUserName">User</strong>
+                                <small id="dropdownUserEmail">user@email.com</small>
+                            </div>
+
+                            <a href="index.html">🏠 Home</a>
+                            <a href="explore.html">📚 Explore Stories</a>
+                            <a href="bookmarks.html">🔖 My Bookmarks</a>
+                            <a href="my-likes.html">❤️ My Likes</a>
+                            <a href="writer-dashboard.html">✍️ Writer Dashboard</a>
+
+                            <button type="button" id="logoutButton">
+                                ↪ Logout
+                            </button>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- BREADCRUMB -->
+    <section class="story-breadcrumb">
+        <div class="container">
+
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="explore.html">Explore</a>
+            <span>/</span>
+            <span id="breadcrumbTitle">Story Details</span>
+
+        </div>
+    </section>
+
+
+    <!-- STORY DETAILS -->
+    <main class="story-details-section">
+
+        <div class="container">
+
+            <div class="story-details-layout">
+
+                <!-- MAIN STORY CONTENT -->
+                <article class="story-main">
+
+                    <div class="story-cover" id="storyCover">
+
+                        <span class="story-cover-category" id="storyCategory">
+                            Category
+                        </span>
+
+                        <h1 id="storyTitle">
+                            Loading Story...
+                        </h1>
+
+                    </div>
+
+
+                    <!-- AUTHOR INFORMATION -->
+                    <div class="story-author-info">
+
+                        <div class="author-avatar" id="authorAvatar">
+                            K
+                        </div>
+
+                        <div class="author-details">
+
+                            <h3 id="storyAuthor">
+                                Author Name
+                            </h3>
+
+                            <p id="storyCollege">
+                                College Name
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STORY DESCRIPTION -->
+                    <div class="story-description">
+
+                        <span class="section-eyebrow">
+                            ABOUT THIS STORY
+                        </span>
+
+                        <p id="storyDescription">
+                            Story description will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- STORY INFORMATION -->
+                    <div class="story-information">
+
+                        <div class="story-info-item">
+                            <span>📖</span>
+                            <div>
+                                <small>Reading Time</small>
+                                <strong id="storyReadingTime">5 min</strong>
+                            </div>
+                        </div>
+
+                        <div class="story-info-item">
+                            <span>📅</span>
+                            <div>
+                                <small>Published</small>
+                                <strong id="storyDate">Recently</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- STORY ACTIONS -->
+                    <div class="story-details-actions">
+
+                        <button class="story-action-btn" id="likeButton">
+                            ♡ <span>Like</span>
+                        </button>
+
+                        <button class="story-action-btn" id="bookmarkButton">
+                            ♧ <span>Bookmark</span>
+                        </button>
+
+                        <button class="story-action-btn" id="shareButton">
+                            ↗ <span>Share</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- READ STORY BUTTON -->
+                    <div class="start-reading-section">
+
+                        <h2>Ready to Explore This Story?</h2>
+
+                        <p>
+                            Enter the world of words and discover
+                            the writer's thoughts.
+                        </p>
+
+                        <a href="#" id="startReadingButton" class="btn-primary">
+                            Start Reading →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SIDEBAR -->
+                <aside class="story-sidebar">
+
+                    <div class="sidebar-card">
+
+                        <span class="section-eyebrow">
+                            KATHAVERSE LIBRARY
+                        </span>
+
+                        <h3>Discover More</h3>
+
+                        <p>
+                            Explore more stories, poems and
+                            experiences from student writers.
+                        </p>
+
+                        <a href="explore.html" class="sidebar-link">
+                            Explore Stories →
+                        </a>
+
+                    </div>
+
+
+                    <div class="sidebar-card sidebar-highlight">
+
+                        <div class="sidebar-icon">✍️</div>
+
+                        <h3>Have a Story to Share?</h3>
+
+                        <p>
+                            Your thoughts deserve to be heard.
+                            Start writing and share your creativity.
+                        </p>
+
+                        <a href="register.html" class="btn-primary">
+                            Become a Writer
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">K</span>
+                    <span>Katha<span class="logo-highlight">Verse</span></span>
+                </a>
+
+                <p>
+                    Your Thoughts. Your Words. Your Universe.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 KathaVerse. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/story-details.js"></script>
+
+</body>
+</html>

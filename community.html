@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community | KathaVerse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/community.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">K</span>
+                <span>KathaVerse</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html">Categories</a>
+                <a href="community.html" class="active">Community</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <!-- GUEST USER -->
+                <div id="guestActions">
+                    <a href="login.html" class="nav-login">Login</a>
+                    <a href="register.html" class="nav-register">Join Us</a>
+                </div>
+
+                <!-- LOGGED IN USER -->
+                <div id="loggedInActions" hidden>
+
+                    <details class="user-dropdown">
+
+                        <summary class="user-profile">
+                            <span class="user-avatar" id="navUserAvatar">U</span>
+                            <span id="navUserName">User</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </summary>
+
+                        <div class="user-dropdown-menu">
+
+                            <div class="dropdown-user-info">
+                                <strong id="dropdownUserName">User</strong>
+                                <small id="dropdownUserEmail">user@email.com</small>
+                            </div>
+
+                            <a href="index.html">🏠 Home</a>
+                            <a href="explore.html">📚 Explore Stories</a>
+                            <a href="bookmarks.html">🔖 My Bookmarks</a>
+                            <a href="my-likes.html">❤️ My Likes</a>
+                            <a href="writer-dashboard.html">✍️ Writer Dashboard</a>
+
+                            <button type="button" id="logoutButton">
+                                ↪ Logout
+                            </button>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn"
+                aria-label="Toggle navigation">☰</button>
+
+        </nav>
+
+        <div class="mobile-nav" id="mobileNav">
+
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="categories.html">Categories</a>
+            <a href="community.html">Community</a>
+
+            <div id="mobileGuestActions">
+                <a href="login.html">Login</a>
+                <a href="register.html">Join Us</a>
+            </div>
+
+            <div id="mobileLoggedInActions" hidden>
+                <a href="bookmarks.html">🔖 My Bookmarks</a>
+                <a href="my-likes.html">❤️ My Likes</a>
+                <a href="writer-dashboard.html">✍️ Writer Dashboard</a>
+                <button type="button" id="mobileLogoutButton">↪ Logout</button>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="community-page">
+
+        <!-- HERO SECTION -->
+        <section class="community-hero">
+
+            <div class="community-hero-content">
+
+                <span class="section-eyebrow">KATHAVERSE COMMUNITY</span>
+
+                <h1>
+                    A Community of<br>
+                    <span>Creative Minds.</span>
+                </h1>
+
+                <p>
+                    Connect with student writers, discover inspiring ideas
+                    and explore creativity from colleges across the community.
+                </p>
+
+                <div class="community-hero-actions">
+                    <a href="register.html" class="primary-btn">
+                        Join the Community →
+                    </a>
+
+                    <a href="#featuredWriters" class="secondary-btn">
+                        Explore Writers
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="community-hero-card">
+
+                <div class="hero-card-top">
+                    <span>✦</span>
+                    <span>CREATIVE COMMUNITY</span>
+                </div>
+
+                <div class="community-avatars">
+                    <div class="community-avatar avatar-one">A</div>
+                    <div class="community-avatar avatar-two">R</div>
+                    <div class="community-avatar avatar-three">S</div>
+                    <div class="community-avatar avatar-four">P</div>
+                </div>
+
+                <h3>Every Voice Matters.</h3>
+
+                <p>
+                    Read, write, share and inspire others
+                    through your creativity.
+                </p>
+
+                <div class="hero-card-bottom">
+                    <span>Stories • Ideas • Creativity</span>
+                    <span>✧</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMMUNITY STATS -->
+        <section class="community-stats">
+
+            <div class="community-stat">
+                <h2 id="communityWriterCount">0</h2>
+                <p>Student Writers</p>
+            </div>
+
+            <div class="community-stat">
+                <h2 id="communityStoryCount">0</h2>
+                <p>Published Stories</p>
+            </div>
+
+            <div class="community-stat">
+                <h2 id="communityCollegeCount">0</h2>
+                <p>Colleges Represented</p>
+            </div>
+
+            <div class="community-stat">
+                <h2>10+</h2>
+                <p>Creative Categories</p>
+            </div>
+
+        </section>
+
+        <!-- FEATURED WRITERS -->
+        <section class="community-section" id="featuredWriters">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">MEET THE CREATORS</span>
+                    <h2>Featured Writers</h2>
+                    <p>Discover the people behind the words.</p>
+                </div>
+
+                <a href="#allWriters" class="view-all-link">
+                    View All Writers →
+                </a>
+
+            </div>
+
+            <div class="writer-grid" id="featuredWriterGrid">
+                <!-- JavaScript loads writers here -->
+            </div>
+
+        </section>
+
+        <!-- SEARCH WRITERS -->
+        <section class="writer-discovery" id="allWriters">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">FIND YOUR COMMUNITY</span>
+                    <h2>Discover Writers</h2>
+                    <p>Find creative minds by name or college.</p>
+                </div>
+
+            </div>
+
+            <div class="writer-search-bar">
+
+                <div class="writer-search-input">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="writerSearch"
+                        placeholder="Search by writer name or college..."
+                    >
+                </div>
+
+                <select id="writerSort">
+                    <option value="popular">Most Popular</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="stories">Most Stories</option>
+                </select>
+
+            </div>
+
+            <div class="writer-results-info">
+                <p><span id="writerResultCount">0</span> Writers Found</p>
+            </div>
+
+            <div class="writer-grid" id="allWriterGrid">
+                <!-- JavaScript loads writers here -->
+            </div>
+
+            <div class="community-empty-state" id="writerEmptyState" hidden>
+                <div>⌕</div>
+                <h3>No Writers Found</h3>
+                <p>Try another name or college.</p>
+            </div>
+
+        </section>
+
+        <!-- COLLEGE COMMUNITY -->
+        <section class="college-community">
+
+            <div class="college-community-content">
+
+                <span class="section-eyebrow">CAMPUS CONNECTIONS</span>
+
+                <h2>Creativity Beyond<br>Classrooms.</h2>
+
+                <p>
+                    Discover ideas, experiences and creative work
+                    from students belonging to different colleges.
+                </p>
+
+                <a href="#allWriters" class="primary-btn">
+                    Explore Student Writers →
+                </a>
+
+            </div>
+
+            <div class="college-community-art">
+                <div class="college-art-circle circle-one"></div>
+                <div class="college-art-circle circle-two"></div>
+                <div class="college-art-symbol">✧</div>
+
+                <div class="college-art-caption">
+                    <span>LEARN</span>
+                    <span>CREATE</span>
+                    <span>INSPIRE</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- JOIN COMMUNITY CTA -->
+        <section class="community-cta">
+
+            <span class="section-eyebrow">YOUR VOICE BELONGS HERE</span>
+
+            <h2>Have Something to Share?</h2>
+
+            <p>
+                Become a student writer and give your ideas
+                a place to grow.
+            </p>
+
+            <a href="register.html" class="primary-btn">
+                Start Your Journey →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+                    <span class="brand-icon">K</span>
+                    <span>KathaVerse</span>
+                </a>
+
+                <p>
+                    Your Thoughts. Your Words. Your Universe.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html">Categories</a>
+                <a href="community.html">Community</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 KathaVerse. All rights reserved.</p>
+            <p>Made for Student Creators.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/community.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const mobileNav = document.getElementById("mobileNav");
+
+            if (mobileMenuBtn && mobileNav) {
+                mobileMenuBtn.addEventListener("click", function () {
+                    mobileNav.classList.toggle("active");
+                });
+            }
+
+            const userData =
+                localStorage.getItem("kathaverse-demo-user") ||
+                sessionStorage.getItem("kathaverse-demo-user");
+
+            const mobileGuestActions =
+                document.getElementById("mobileGuestActions");
+
+            const mobileLoggedInActions =
+                document.getElementById("mobileLoggedInActions");
+
+            if (userData && mobileGuestActions && mobileLoggedInActions) {
+                mobileGuestActions.hidden = true;
+                mobileLoggedInActions.hidden = false;
+            }
+
+            const mobileLogoutButton =
+                document.getElementById("mobileLogoutButton");
+
+            if (mobileLogoutButton) {
+                mobileLogoutButton.addEventListener("click", function () {
+                    if (!confirm("Are you sure you want to logout?")) return;
+
+                    localStorage.removeItem("kathaverse-demo-user");
+                    sessionStorage.removeItem("kathaverse-demo-user");
+
+                    window.location.href = "index.html";
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>

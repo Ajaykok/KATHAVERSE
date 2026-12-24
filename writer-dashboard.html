@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writer Dashboard | KathaVerse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/writer-dashboard.css">
+</head>
+
+<body>
+
+    
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">K</span>
+            <span>Katha<span class="logo-highlight">Verse</span></span>
+        </a>
+
+        <nav class="nav-links" id="mobileNav">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="categories.html">Categories</a>
+            <a href="community.html">Community</a>
+            <a href="writer-dashboard.html" class="active">Dashboard</a>
+        </nav>
+                <button
+    class="mobile-menu-btn"
+    id="mobileMenuBtn"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    type="button"
+>
+    ☰
+</button>
+       
+
+    </div>
+</header>
+
+
+    <main class="writer-dashboard">
+
+        <!-- PAGE HEADER -->
+        <section class="dashboard-header">
+            <div>
+                <span class="dashboard-label">WRITER WORKSPACE</span>
+                <h1>Writer Dashboard</h1>
+                <p>Manage your stories, track your progress and share your creativity.</p>
+            </div>
+
+            <a href="create-story.html" class="btn btn-primary">
+                + Create New Story
+            </a>
+        </section>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-card">
+            <div class="welcome-content">
+                <span>WELCOME BACK 👋</span>
+                <h2>Hello, <span id="writerName">Writer</span>!</h2>
+                <p>Your next great story starts with a single word.</p>
+            </div>
+
+            <div class="welcome-icon">✍️</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <p>Total Stories</p>
+                <h2 id="totalStories">0</h2>
+                <span>Your complete collection</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌐</div>
+                <p>Published Stories</p>
+                <h2 id="publishedStories">0</h2>
+                <span>Stories shared with readers</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <p>Drafts</p>
+                <h2 id="draftStories">0</h2>
+                <span>Stories in progress</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👁️</div>
+                <p>Total Views</p>
+                <h2 id="totalViews">0</h2>
+                <span>People reading your work</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❤️</div>
+                <p>Total Likes</p>
+                <h2 id="totalLikes">0</h2>
+                <span>Reader appreciation</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <p>Total Comments</p>
+                <h2 id="totalComments">0</h2>
+                <span>Reader conversations</span>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>What would you like to do today?</p>
+                </div>
+            </div>
+
+            <div class="quick-actions-grid">
+
+                <a href="create-story.html" class="quick-action-card">
+                    <span>✍️</span>
+                    <h3>Create Story</h3>
+                    <p>Start writing something new.</p>
+                </a>
+
+                <a href="my-library.html" class="quick-action-card">
+                    <span>📖</span>
+                    <h3>My Library</h3>
+                    <p>Manage your published stories.</p>
+                </a>
+
+                <a href="community.html" class="quick-action-card">
+                    <span>👥</span>
+                    <h3>Community</h3>
+                    <p>Discover other student writers.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- RECENT STORIES -->
+        <section class="recent-stories-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Recent Stories</h2>
+                    <p>Track and manage your latest work.</p>
+                </div>
+
+                <a href="my-library.html" class="view-all-link">View All →</a>
+            </div>
+
+            <div class="stories-table-wrapper">
+                <table class="stories-table">
+                    <thead>
+                        <tr>
+                            <th>Story Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Views</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="writerStoriesTable">
+                        <tr>
+                            <td colspan="6" class="empty-table">
+                                Your stories will appear here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- WRITING ACTIVITY -->
+        <section class="writing-activity-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Writing Activity</h2>
+                    <p>Keep creating and improving every day.</p>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-icon">🚀</div>
+                <div>
+                    <h3>Your creative journey starts here!</h3>
+                    <p>
+                        Publish your first story, connect with readers
+                        and build your identity as a student writer.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- WRITER PROFILE -->
+        <section class="writer-profile-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Writer Profile</h2>
+                    <p>Your public identity on KathaVerse.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar" id="writerAvatar">W</div>
+
+                <div class="profile-info">
+                    <h3 id="profileWriterName">Writer Name</h3>
+                    <p id="writerCollege">Your College</p>
+                    <span>Student Writer</span>
+                </div>
+
+                <a href="community.html" class="btn btn-outline">
+                    View Community
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Katha<span>Verse.</span></h2>
+            <p>Your Thoughts. Your Words. Your Universe.</p>
+            <p class="footer-bottom">
+                © 2026 KathaVerse. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/writer-dashboard.js"></script>
+
+</body>
+</html>

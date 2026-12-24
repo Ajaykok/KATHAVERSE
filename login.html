@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | KathaVerse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <!-- LEFT VISUAL SECTION -->
+        <section class="login-visual">
+
+            <a href="index.html" class="logo auth-logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <div class="visual-content">
+                <span class="visual-tag">WELCOME BACK</span>
+
+                <h1>
+                    Your words.<br>
+                    Your world.<br>
+                    <span>Your universe.</span>
+                </h1>
+
+                <p>
+                    Continue exploring stories, sharing ideas
+                    and discovering creativity from student writers.
+                </p>
+
+                <div class="visual-quote">
+                    "Every great story begins with a single word."
+                </div>
+            </div>
+
+            <div class="visual-footer">
+                KathaVerse © 2026
+            </div>
+
+        </section>
+
+        <!-- RIGHT FORM SECTION -->
+        <section class="login-form-section">
+
+            <div class="login-form-wrapper">
+
+                <!-- MOBILE LOGO -->
+                <a href="index.html" class="logo auth-logo mobile-auth-logo">
+                    <span class="logo-icon">K</span>
+                    <span>Katha<span class="logo-highlight">Verse</span></span>
+                </a>
+
+                <div class="form-heading">
+                    <span class="form-eyebrow">YOUR CREATIVE SPACE</span>
+                    <h2>Welcome Back!</h2>
+                    <p>Login to continue your KathaVerse journey.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <button type="submit" class="login-submit">
+                        Login to KathaVerse
+                        <span>→</span>
+                    </button>
+
+                    <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+                </form>
+
+                <div class="form-divider">
+                    <span>NEW TO KATHAVERSE?</span>
+                </div>
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

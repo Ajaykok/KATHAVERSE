@@ -1,0 +1,487 @@
+
+/* ==========================================
+   KATHAVERSE - CREATE STORY
+   PREMIUM DARK PURPLE DESIGN
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #100D1C;
+    color: #F7F2FF;
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
+}
+
+/* MAIN */
+
+.create-container {
+    width: min(1000px, calc(100% - 40px));
+    margin: 45px auto 70px;
+}
+
+/* HEADER */
+
+.create-header {
+    margin-bottom: 30px;
+}
+
+.create-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+}
+
+.create-header p {
+    color: #AAA0BC;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+
+.back-link {
+    color: #C6A8FF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+/* MAIN FORM */
+
+.create-form {
+    background: #191428;
+    border: 1px solid #39304D;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+/* FORM GROUP */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #F7F2FF;
+}
+
+/* INPUTS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 16px;
+    background: #100D1C;
+    border: 1px solid #39304D;
+    border-radius: 10px;
+    color: #F7F2FF;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #9565F5;
+    box-shadow: 0 0 0 4px rgba(149,101,245,.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #776D89;
+}
+
+.form-group select option {
+    background: #191428;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.form-hint {
+    color: #AAA0BC;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* COVER PREVIEW */
+
+.cover-preview-container {
+    margin-top: 12px;
+    padding: 15px;
+    background: #100D1C;
+    border: 1px solid #39304D;
+    border-radius: 12px;
+    max-width: 420px;
+}
+
+.cover-preview-container[hidden] {
+    display: none;
+}
+
+.cover-preview-container img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+}
+
+.remove-cover {
+    margin-top: 12px;
+    padding: 9px 15px;
+    border: 1px solid #514467;
+    border-radius: 8px;
+    background: #292139;
+    color: white;
+    cursor: pointer;
+}
+
+/* ==========================================
+   STORY PARTS - PREMIUM DESIGN
+========================================== */
+
+.parts-section {
+    margin-top: 35px;
+    padding: 28px;
+    background: linear-gradient(145deg,#151124,#100D1C);
+    border: 1px solid rgba(149,101,245,.25);
+    border-radius: 18px;
+}
+
+/* HEADING */
+
+.parts-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #39304D;
+}
+
+.parts-heading h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 24px;
+    color: #F7F2FF;
+    margin: 0;
+}
+
+.parts-heading p {
+    color: #AAA0BC;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* ADD BUTTON */
+
+.add-part-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg,#9565F5,#6841BD);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.add-part-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(149,101,245,.3);
+}
+
+/* PART CARD */
+
+.part-card {
+    position: relative;
+    background: #1D172D;
+    border: 1px solid #403451;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: .3s ease;
+}
+
+.part-card:hover {
+    border-color: #7955BB;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+/* PART HEADER */
+
+.part-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #39304D;
+}
+
+.part-card-header h3 {
+    color: #D1B9FF;
+    font-family: 'Playfair Display',serif;
+    font-size: 19px;
+    margin: 0;
+}
+
+/* PART FORM ELEMENTS */
+
+.part-card input,
+.part-card textarea,
+.part-card select {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    background: #100D1C;
+    color: #F7F2FF;
+    border: 1px solid #39304D;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .25s ease;
+}
+
+.part-card input {
+    margin-bottom: 15px;
+}
+
+.part-card input:focus,
+.part-card textarea:focus,
+.part-card select:focus {
+    border-color: #9565F5;
+    box-shadow: 0 0 0 3px rgba(149,101,245,.12);
+}
+
+.part-card textarea {
+    min-height: 300px;
+    line-height: 1.9;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.part-card textarea::placeholder,
+.part-card input::placeholder {
+    color: #776D89;
+}
+
+.part-card select option {
+    background: #191428;
+}
+
+/* STATUS */
+
+.part-status {
+    margin-top: 20px;
+}
+
+.part-status label {
+    display: block;
+    margin-bottom: 9px;
+    color: #D8CBEA;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.part-status select {
+    max-width: 250px;
+}
+
+/* REMOVE BUTTON */
+
+.remove-part-btn {
+    background: rgba(255,75,100,.08);
+    color: #FF8294;
+    border: 1px solid rgba(255,75,100,.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.remove-part-btn:hover {
+    background: rgba(255,75,100,.2);
+    border-color: #FF8294;
+}
+
+/* EMPTY STATE */
+
+.parts-empty {
+    padding: 40px 20px;
+    text-align: center;
+    background: #191428;
+    border: 1px dashed #66527F;
+    border-radius: 12px;
+    color: #AAA0BC;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* COUNT */
+
+.part-count {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    background: rgba(149,101,245,.1);
+    border: 1px solid rgba(149,101,245,.2);
+    border-radius: 8px;
+    color: #C6A8FF;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    padding-top: 25px;
+    border-top: 1px solid #39304D;
+}
+
+.form-btn {
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.draft-btn {
+    background: #292139;
+    color: #F7F2FF;
+    border: 1px solid #514467;
+}
+
+.draft-btn:hover {
+    background: #39304D;
+}
+
+.publish-btn {
+    background: linear-gradient(135deg,#9565F5,#6841BD);
+    color: white;
+    border: none;
+}
+
+.publish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(149,101,245,.3);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px) {
+
+    .create-container {
+        margin: 30px auto;
+    }
+
+    .create-form {
+        padding: 24px;
+    }
+
+    .parts-section {
+        padding: 20px;
+    }
+
+    .part-card {
+        padding: 18px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .create-container {
+        width: calc(100% - 24px);
+        margin: 22px auto;
+    }
+
+    .create-header h1 {
+        font-size: 29px;
+    }
+
+    .create-form {
+        padding: 18px 14px;
+    }
+
+    .parts-section {
+        padding: 16px;
+    }
+
+    .parts-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-part-btn {
+        width: 100%;
+    }
+
+    .part-card {
+        padding: 15px;
+    }
+
+    .part-card-header {
+        align-items: flex-start;
+    }
+
+    .part-card textarea {
+        min-height: 240px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-btn {
+        width: 100%;
+    }
+
+    .part-status select {
+        max-width: 100%;
+    }
+}

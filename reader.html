@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Read Story | KathaVerse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/reader.css?v=5">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar reader-navbar">
+        <div class="container nav-container">
+
+            <!-- LOGO -->
+          
+<a href="index.html" class="logo reader-logo">
+    <span class="logo-icon">K</span>
+    <span>Katha<span class="logo-highlight">Verse</span></span>
+</a>
+
+
+            <!-- NAVIGATION -->
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html">Categories</a>
+                <a href="community.html">Community</a>
+            </nav>
+
+            <!-- GUEST ACTIONS -->
+            <div class="nav-actions" id="guestActions">
+                <a href="login.html" class="btn btn-outline">
+                    Login
+                </a>
+
+                <a href="register.html" class="btn btn-primary">
+                    Join Now
+                </a>
+            </div>
+
+            <!-- LOGGED IN ACTIONS -->
+            <div class="nav-actions reader-user-actions"
+                 id="loggedInActions"
+                 hidden>
+
+                <a href="profile.html" class="reader-profile-link">
+
+                    <span class="reader-nav-avatar" id="navUserAvatar">
+                        A
+                    </span>
+
+                    <span id="navUserName">
+                        User
+                    </span>
+
+                </a>
+
+                <button
+                    type="button"
+                    class="btn btn-outline reader-logout-btn"
+                    id="logoutButton">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ================= READER PAGE ================= -->
+
+    <main class="reader-page">
+
+        <div class="container">
+
+            <!-- READER TOOLBAR -->
+            <div class="reader-toolbar">
+
+                <a href="explore.html" class="reader-back-link">
+                    ← Back to Explore
+                </a>
+
+                <div class="reader-toolbar-actions">
+
+                    <button
+                        id="bookmarkButton"
+                        class="reader-tool-btn"
+                        type="button">
+
+                        ♡ Bookmark
+
+                    </button>
+
+                    <button
+                        id="fontDecrease"
+                        class="reader-tool-btn"
+                        type="button">
+
+                        A−
+
+                    </button>
+
+                    <button
+                        id="fontIncrease"
+                        class="reader-tool-btn"
+                        type="button">
+
+                        A+
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STORY HEADER -->
+            <section class="reader-header">
+
+                <span id="readerCategory" class="reader-category">
+                    Category
+                </span>
+
+                <h1 id="readerTitle">
+                    Story Title
+                </h1>
+
+                <div class="reader-meta">
+
+                    <div class="reader-author-avatar" id="readerAvatar">
+                        A
+                    </div>
+
+                    <div class="reader-author-info">
+
+                        <strong id="readerAuthor">
+                            Author Name
+                        </strong>
+
+                        <span id="readerCollege">
+                            College Name
+                        </span>
+
+                    </div>
+
+                    <div class="reader-meta-divider"></div>
+
+                    <span id="readerTime">
+                        5 min read
+                    </span>
+
+                    <div class="reader-meta-divider"></div>
+
+                    <span id="readerDate">
+                        KathaVerse
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- STORY COVER -->
+            <section class="reader-cover-section">
+
+                <img
+                    id="readerCover"
+                    src=""
+                    alt="Story Cover"
+                    class="reader-cover-image"
+                >
+
+                <div class="reader-cover-overlay">
+
+                    <span id="coverTitle">
+                        KathaVerse Story
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- STORY CONTENT -->
+            <article class="reader-content-wrapper">
+
+                <div class="reader-content" id="readerContent">
+
+                    <p>Loading story...</p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STORY FOOTER -->
+            <section class="reader-footer">
+
+                <div class="reader-end-message">
+
+                    <div class="reader-completion-icon">
+                        ✓
+                    </div>
+
+                    <span class="reader-completion-label">
+                        STORY COMPLETED
+                    </span>
+
+                    <h2>
+                        You have reached the end!
+                    </h2>
+
+                    <p>
+                        Thank you for spending your time with this story.
+                        Keep reading, keep exploring and keep inspiring.
+                    </p>
+
+                </div>
+
+
+                <div class="reader-footer-actions">
+
+                    <button
+                        class="reader-footer-btn reader-back-btn"
+                        id="readerBackButton"
+                        type="button">
+
+                        <span>←</span>
+                        Back to Story Details
+
+                    </button>
+
+                    <button
+                        class="reader-footer-btn reader-explore-btn"
+                        id="nextStoryButton"
+                        type="button">
+
+                        Explore More Stories
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 KathaVerse. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/reader.js"></script>
+
+</body>
+</html>

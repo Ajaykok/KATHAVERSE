@@ -1,0 +1,508 @@
+
+/* ==========================================
+   KATHAVERSE - PARTICLE INTRO V2
+========================================== */
+
+#kathaverse-intro,
+#kathaverse-intro * {
+    box-sizing: border-box;
+}
+
+#kathaverse-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #10091f;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#kathaverse-intro.intro-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* BACKGROUND */
+
+#kathaverse-intro .intro-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #321b59, #160d2a 55%, #0b0715);
+}
+
+#intro-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#kathaverse-intro .intro-orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .3;
+    animation: kvOrbFloat 8s ease-in-out infinite alternate;
+}
+
+#kathaverse-intro .orb-one {
+    top: -150px;
+    left: -100px;
+    background: #8248df;
+}
+
+#kathaverse-intro .orb-two {
+    right: -120px;
+    bottom: -160px;
+    background: #512aab;
+}
+
+@keyframes kvOrbFloat {
+    to { transform: translate(40px, 35px); }
+}
+
+/* CONTENT */
+
+#kathaverse-intro .intro-content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 30px 20px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* BOOK SCENE */
+
+#kathaverse-intro .book-scene {
+    position: relative;
+    width: 340px;
+    height: 250px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#kathaverse-intro .book-glow {
+    position: absolute;
+    width: 260px;
+    height: 100px;
+    bottom: 15px;
+    border-radius: 50%;
+    background: #a36aff;
+    filter: blur(55px);
+    opacity: .45;
+}
+
+/* OPEN BOOK */
+
+#kathaverse-intro .open-book {
+    position: absolute;
+    width: 280px;
+    height: 120px;
+    bottom: 28px;
+    display: flex;
+    align-items: stretch;
+    transform: perspective(800px) rotateX(8deg);
+    filter: drop-shadow(0 15px 18px rgba(0,0,0,.35));
+    animation: kvBookAppear 1.2s ease-out 3.7s both;
+}
+
+@keyframes kvBookAppear {
+    from {
+        opacity: 0;
+        transform: perspective(800px) rotateX(8deg) translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(800px) rotateX(8deg) translateY(0);
+    }
+}
+
+#kathaverse-intro .book-page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fffaff, #dfcff8);
+    border: 1px solid #c9a9ef;
+}
+
+#kathaverse-intro .book-left {
+    border-radius: 75% 5% 5% 12%;
+    transform-origin: right center;
+    animation: kvPageLeft 1.3s ease-out 3.8s both;
+}
+
+#kathaverse-intro .book-right {
+    border-radius: 5% 75% 12% 5%;
+    transform-origin: left center;
+    animation: kvPageRight 1.3s ease-out 3.8s both;
+}
+
+@keyframes kvPageLeft {
+    from { transform: rotateY(-75deg); }
+    to { transform: rotateY(0); }
+}
+
+@keyframes kvPageRight {
+    from { transform: rotateY(75deg); }
+    to { transform: rotateY(0); }
+}
+
+#kathaverse-intro .page-lines {
+    position: absolute;
+    top: 30px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#kathaverse-intro .page-lines span {
+    display: block;
+    height: 2px;
+    width: 80%;
+    border-radius: 5px;
+    background: rgba(105,65,160,.28);
+}
+
+#kathaverse-intro .page-lines span:nth-child(2) {
+    width: 65%;
+}
+
+#kathaverse-intro .page-lines span:nth-child(3) {
+    width: 72%;
+}
+
+#kathaverse-intro .book-spine {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 5px;
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: 4;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #6e42a7, #b18ae8, #7042a9);
+}
+
+/* K LOGO */
+
+#kathaverse-intro .book-logo-reveal {
+    position: absolute;
+    z-index: 10;
+    top: 5px;
+    opacity: 0;
+    transform: translateY(25px) scale(.65);
+    animation: kvShowKLogo .9s cubic-bezier(.2,.8,.2,1) 2.5s forwards;
+}
+
+@keyframes kvShowKLogo {
+    0% { opacity: 0; transform: translateY(25px) scale(.65); }
+    70% { opacity: 1; transform: translateY(-5px) scale(1.08); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#kathaverse-intro .original-k-logo {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    border: 2px solid rgba(255,255,255,.35);
+    background: linear-gradient(145deg, #9b72ed, #7046c9);
+    box-shadow: 0 0 35px rgba(151,101,245,.65),
+                0 15px 35px rgba(0,0,0,.35);
+}
+
+#kathaverse-intro .original-k-logo span {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 76px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* SPARKLES */
+
+#kathaverse-intro .book-sparkles span {
+    position: absolute;
+    z-index: 8;
+    color: #e5c8ff;
+    font-size: 23px;
+    animation: kvSparkle 2s ease-in-out infinite;
+}
+
+#kathaverse-intro .book-sparkles span:nth-child(1) {
+    top: 35px;
+    left: 25px;
+}
+
+#kathaverse-intro .book-sparkles span:nth-child(2) {
+    top: 75px;
+    right: 25px;
+}
+
+#kathaverse-intro .book-sparkles span:nth-child(3) {
+    bottom: 35px;
+    left: 50px;
+}
+
+#kathaverse-intro .book-sparkles span:nth-child(4) {
+    bottom: 45px;
+    right: 45px;
+}
+
+@keyframes kvSparkle {
+    0%,100% { opacity: .25; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.3) rotate(45deg); }
+}
+
+/* BRAND */
+
+#kathaverse-intro .intro-brand {
+    margin-top: 5px;
+    opacity: 0;
+    animation: kvBrandReveal .9s ease 4.8s forwards;
+}
+
+@keyframes kvBrandReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#kathaverse-intro .brand-name {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: white;
+    text-shadow: 0 4px 25px rgba(158,112,255,.35);
+}
+
+#kathaverse-intro .brand-highlight {
+    color: #b58aff;
+}
+
+#kathaverse-intro .brand-line {
+    width: 0;
+    height: 2px;
+    margin: 13px auto;
+    border-radius: 5px;
+    background: linear-gradient(90deg, transparent, #bd94ff, transparent);
+    animation: kvLineGrow .8s ease 5.2s forwards;
+}
+
+@keyframes kvLineGrow {
+    to { width: 190px; }
+}
+
+#kathaverse-intro .brand-tagline {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #d7c8ed;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#kathaverse-intro .brand-tagline span {
+    opacity: 0;
+    animation: kvWordReveal .5s ease forwards;
+}
+
+#kathaverse-intro .brand-tagline span:nth-child(1) {
+    animation-delay: 5.3s;
+}
+
+#kathaverse-intro .brand-tagline span:nth-child(2) {
+    animation-delay: 5.6s;
+}
+
+#kathaverse-intro .brand-tagline span:nth-child(3) {
+    animation-delay: 5.9s;
+}
+
+@keyframes kvWordReveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+
+#kathaverse-intro .intro-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    opacity: 0;
+    animation: kvActionsReveal .7s ease 6.2s forwards;
+}
+
+@keyframes kvActionsReveal {
+    to { opacity: 1; }
+}
+
+#kathaverse-intro .enter-btn {
+    min-width: 220px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #9867eb, #7044c7);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(112,68,199,.35);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#kathaverse-intro .enter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(151,103,235,.55);
+}
+
+#kathaverse-intro .enter-arrow {
+    font-size: 21px;
+    transition: transform .3s ease;
+}
+
+#kathaverse-intro .enter-btn:hover .enter-arrow {
+    transform: translateX(5px);
+}
+
+#kathaverse-intro .skip-btn {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    color: #c0addb;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* PROGRESS */
+
+#kathaverse-intro .intro-progress {
+    position: absolute;
+    bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    color: #aa96c8;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#kathaverse-intro .progress-track {
+    width: 150px;
+    height: 3px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.15);
+}
+
+#kathaverse-intro .progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    background: #b58aff;
+    animation: kvProgress 8s linear forwards;
+}
+
+@keyframes kvProgress {
+    to { width: 100%; }
+}
+
+/* FOOTER */
+
+#kathaverse-intro .intro-footer {
+    position: absolute;
+    bottom: 12px;
+    z-index: 6;
+    color: rgba(210,190,240,.35);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    #kathaverse-intro .intro-content {
+        padding: 20px 15px 65px;
+    }
+
+    #kathaverse-intro .book-scene {
+        width: 300px;
+        height: 225px;
+    }
+
+    #kathaverse-intro .open-book {
+        width: 240px;
+        height: 105px;
+    }
+
+    #kathaverse-intro .original-k-logo {
+        width: 85px;
+        height: 85px;
+        border-radius: 20px;
+    }
+
+    #kathaverse-intro .original-k-logo span {
+        font-size: 65px;
+    }
+
+    #kathaverse-intro .brand-name {
+        font-size: 35px;
+        letter-spacing: 3px;
+    }
+
+    #kathaverse-intro .brand-tagline {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    #kathaverse-intro .intro-progress {
+        bottom: 32px;
+    }
+}
+
+@media (max-height: 650px) {
+    #kathaverse-intro .intro-content {
+        transform: scale(.82);
+    }
+}

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categories | KathaVerse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/categories.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Katha<span class="logo-highlight">Verse</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="community.html">Community</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <!-- GUEST USER -->
+                <div id="guestActions">
+                    <a href="login.html" class="login-btn">Log In</a>
+                    <a href="register.html" class="primary-btn">Join KathaVerse</a>
+                </div>
+
+                <!-- LOGGED IN USER -->
+                <div id="loggedInActions" hidden>
+
+                    <details class="user-dropdown">
+
+                        <summary class="user-profile">
+                            <span class="user-avatar" id="navUserAvatar">U</span>
+                            <span id="navUserName">User</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </summary>
+
+                        <div class="user-dropdown-menu">
+
+                            <div class="dropdown-user-info">
+                                <strong id="dropdownUserName">User</strong>
+                                <small id="dropdownUserEmail">user@email.com</small>
+                            </div>
+
+                            <a href="index.html">🏠 Home</a>
+                            <a href="explore.html">📚 Explore Stories</a>
+                            <a href="bookmarks.html">🔖 My Bookmarks</a>
+                            <a href="my-likes.html">❤️ My Likes</a>
+                            <a href="writer-dashboard.html">✍️ Writer Dashboard</a>
+
+                            <button type="button" id="logoutButton">
+                                ↪ Logout
+                            </button>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="categories-hero">
+        <div class="container">
+
+            <span class="section-eyebrow">
+                EXPLORE YOUR INTERESTS
+            </span>
+
+            <h1>
+                Discover Your World of
+                <span>Creativity.</span>
+            </h1>
+
+            <p>
+                Explore different categories of stories, poems,
+                knowledge and experiences created by student writers.
+            </p>
+
+            <div class="category-search">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="categorySearch"
+                    placeholder="Search categories..."
+                >
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories-section">
+        <div class="container">
+
+            <div class="categories-heading">
+                <div>
+                    <span class="section-eyebrow">
+                        KATHAVERSE LIBRARY
+                    </span>
+
+                    <h2>Explore Categories</h2>
+
+                    <p>
+                        Find the topics that inspire you.
+                    </p>
+                </div>
+
+                <div class="category-total">
+                    <span id="categoryCount">10</span>
+                    <small>Categories</small>
+                </div>
+            </div>
+
+            <div class="category-grid" id="categoryGrid">
+                <!-- Categories loaded through JavaScript -->
+            </div>
+
+            <div class="category-empty" id="categoryEmpty" hidden>
+
+                <div class="empty-icon">📚</div>
+
+                <h3>No Categories Found</h3>
+
+                <p>
+                    Try searching with another category name.
+                </p>
+
+                <button id="clearCategorySearch">
+                    Clear Search
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WRITER CTA -->
+    <section class="category-cta">
+        <div class="container">
+
+            <span class="section-eyebrow">
+                SHARE YOUR CREATIVITY
+            </span>
+
+            <h2>
+                Every Great Story
+                <span>Begins Somewhere.</span>
+            </h2>
+
+            <p>
+                Choose your category, express your thoughts
+                and share your creativity with the world.
+            </p>
+
+            <a href="register.html" class="btn-primary">
+                Start Writing →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">K</span>
+                    <span>Katha<span class="logo-highlight">Verse</span></span>
+                </a>
+
+                <p>
+                    Your Thoughts. Your Words. Your Universe.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 KathaVerse. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/categories.js"></script>
+
+</body>
+</html>

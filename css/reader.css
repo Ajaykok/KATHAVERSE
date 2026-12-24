@@ -1,0 +1,774 @@
+
+/* ==========================================
+   KATHAVERSE - PREMIUM STORY READER
+   DARK PURPLE EDITION
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   READER NAVBAR
+========================================== */
+
+.reader-navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(16, 13, 28, 0.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(198, 168, 255, 0.12);
+}
+
+.reader-navbar .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 78px;
+}
+
+.reader-logo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #F7F2FF;
+}
+
+.reader-logo span {
+    background: linear-gradient(135deg, #A78BFA, #D8B4FE);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.reader-navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.reader-navbar .nav-links a {
+    color: #AAA0BC;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.reader-navbar .nav-links a:hover,
+.reader-navbar .nav-links a.active {
+    color: #C6A8FF;
+}
+
+.reader-navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#guestActions[hidden],
+#loggedInActions[hidden] {
+    display: none !important;
+}
+
+/* LOGOUT BUTTON DESIGN FIX */
+
+.reader-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reader-logout-btn {
+    min-height: 38px !important;
+    padding: 0 17px !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    border-radius: 9px !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: #FCA5A5 !important;
+    font-family: var(--font-body);
+    font-size: 12px !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reader-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.17) !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+    .reader-logout-btn {
+        min-height: 34px !important;
+        padding: 0 10px !important;
+        font-size: 11px !important;
+    }
+}
+
+.reader-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.reader-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #F7F2FF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.reader-profile-link:hover {
+    color: #C5A9FF;
+}
+
+.reader-nav-avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7950D9, #B58BFF);
+    color: white;
+    font-weight: 700;
+}
+
+.reader-logout-btn {
+    cursor: pointer;
+}
+
+/* ==========================================
+   READER PAGE BACKGROUND
+========================================== */
+
+.reader-page {
+    min-height: 100vh;
+    padding: 35px 0 90px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(111, 69, 190, 0.12),
+            transparent 45%
+        ),
+        #100D1C;
+}
+
+.reader-page > .container {
+    max-width: 1050px;
+}
+
+/* ==========================================
+   READER TOOLBAR
+========================================== */
+
+.reader-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.reader-back-link {
+    color: #B9A8D8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.reader-back-link:hover {
+    color: #D8B4FE;
+}
+
+.reader-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.reader-tool-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    background: #191428;
+    border: 1px solid rgba(198, 168, 255, 0.17);
+    border-radius: 9px;
+    color: #D8C9ED;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reader-tool-btn:hover {
+    background: #261B3D;
+    border-color: #9565F5;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   STORY HEADER
+========================================== */
+
+.reader-header {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.reader-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 15px;
+    margin-bottom: 20px;
+    border-radius: 30px;
+    background: rgba(149, 101, 245, 0.13);
+    border: 1px solid rgba(149, 101, 245, 0.25);
+    color: #C6A8FF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.reader-header h1 {
+    max-width: 800px;
+    margin: 0 auto 24px;
+    color: #F7F2FF;
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.reader-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    color: #AAA0BC;
+    font-size: 12px;
+}
+
+.reader-author-avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7950D9, #B58BFF);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.reader-author-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+}
+
+.reader-author-info strong {
+    color: #F7F2FF;
+    font-size: 13px;
+}
+
+.reader-author-info span {
+    color: #92869F;
+    font-size: 11px;
+}
+
+.reader-meta-divider {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #765B9D;
+}
+
+/* ==========================================
+   STORY COVER
+========================================== */
+
+.reader-cover-section {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    margin: 40px auto 55px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #342054, #171126);
+    border: 1px solid rgba(198, 168, 255, 0.17);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+}
+
+.reader-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.reader-cover-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
+    background: linear-gradient(
+        to top,
+        rgba(12, 8, 22, 0.88),
+        rgba(12, 8, 22, 0.05) 75%
+    );
+    pointer-events: none;
+}
+
+.reader-cover-overlay span {
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   STORY CONTENT
+========================================== */
+
+.reader-content-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.reader-content {
+    color: #DED5EB;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.reader-content p {
+    margin: 0 0 25px;
+}
+
+.reader-content h1,
+.reader-content h2,
+.reader-content h3 {
+    margin: 38px 0 18px;
+    color: #F4ECFF;
+    font-family: var(--font-heading);
+    line-height: 1.4;
+}
+
+.reader-content h2 {
+    font-size: 27px;
+}
+
+.reader-content h3 {
+    font-size: 21px;
+}
+
+.reader-content strong {
+    color: #FFFFFF;
+}
+
+.reader-content blockquote {
+    margin: 30px 0;
+    padding: 20px 25px;
+    border-left: 3px solid #9565F5;
+    border-radius: 0 12px 12px 0;
+    background: rgba(149, 101, 245, 0.09);
+    color: #D8C5F5;
+}
+
+.reader-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   STORY FOOTER
+========================================== */
+
+.reader-footer {
+    max-width: 780px;
+    margin: 75px auto 0;
+    padding-top: 45px;
+    border-top: 1px solid rgba(198, 168, 255, 0.13);
+}
+
+.reader-end-message {
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(149, 101, 245, 0.18);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(149, 101, 245, 0.10),
+        rgba(25, 20, 40, 0.65)
+    );
+}
+
+.reader-completion-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    background: rgba(149, 101, 245, 0.18);
+    color: #C6A8FF;
+    font-size: 25px;
+}
+
+.reader-completion-label {
+    color: #B99AEF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.reader-end-message h2 {
+    margin: 15px 0 10px;
+    color: #F7F2FF;
+    font-family: var(--font-heading);
+    font-size: 27px;
+}
+
+.reader-end-message p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #AAA0BC;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   FOOTER BUTTONS
+========================================== */
+
+.reader-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.reader-footer-btn {
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reader-back-btn {
+    background: #191428;
+    border: 1px solid rgba(198, 168, 255, 0.2);
+    color: #D8C9ED;
+}
+
+.reader-explore-btn {
+    background: linear-gradient(135deg, #7950D9, #A77BF5);
+    border: 1px solid transparent;
+    color: #FFFFFF;
+}
+
+.reader-footer-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .reader-navbar .nav-container {
+        gap: 15px;
+    }
+
+    .reader-navbar .nav-links {
+        gap: 15px;
+    }
+
+    .reader-navbar .nav-links a {
+        font-size: 12px;
+    }
+
+    .reader-cover-section {
+        height: 330px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .reader-navbar .nav-container {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .reader-logo {
+        font-size: 23px;
+    }
+
+    .reader-navbar .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        gap: 20px;
+    }
+
+    .reader-navbar .nav-actions {
+        gap: 8px;
+    }
+
+    .reader-user-actions {
+        gap: 8px;
+    }
+
+    .reader-profile-link {
+        font-size: 12px;
+    }
+
+    .reader-page {
+        padding-top: 25px;
+    }
+
+    .reader-toolbar {
+        margin-bottom: 35px;
+    }
+
+    .reader-header {
+        margin-bottom: 25px;
+    }
+
+    .reader-header h1 {
+        font-size: 35px;
+    }
+
+    .reader-cover-section {
+        height: 280px;
+        margin: 30px auto 40px;
+        border-radius: 15px;
+    }
+
+    .reader-cover-overlay {
+        padding: 22px;
+    }
+
+    .reader-content {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .reader-footer {
+        margin-top: 55px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+
+    .reader-page > .container {
+        width: 90%;
+    }
+
+    .reader-navbar .nav-container {
+        gap: 10px;
+    }
+
+    .reader-logo {
+        font-size: 21px;
+    }
+
+    .reader-navbar .nav-links {
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .reader-navbar .nav-links a {
+        font-size: 10px;
+    }
+
+    .reader-navbar .nav-actions .btn {
+        min-height: 36px;
+        padding: 0 10px;
+        font-size: 10px;
+    }
+
+    .reader-nav-avatar {
+        width: 31px;
+        height: 31px;
+    }
+
+    .reader-logout-btn {
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .reader-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .reader-toolbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .reader-tool-btn {
+        min-height: 35px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .reader-header h1 {
+        font-size: 30px;
+    }
+
+    .reader-meta {
+        gap: 9px;
+        font-size: 10px;
+    }
+
+    .reader-cover-section {
+        height: 220px;
+    }
+
+    .reader-content-wrapper {
+        padding: 0;
+    }
+
+    .reader-content {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .reader-end-message {
+        padding: 30px 18px;
+    }
+
+    .reader-end-message h2 {
+        font-size: 23px;
+    }
+
+    .reader-footer-actions {
+        flex-direction: column;
+    }
+
+    .reader-footer-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   END READER CSS
+========================================== */
+
+
+/* =====================================
+   HOMEPAGE AND READER LOGO MATCH
+===================================== */
+
+.reader-navbar .reader-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    color: #F7F2FF;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* PURPLE K ICON */
+
+.reader-navbar .reader-logo .logo-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #9565F5, #6841BD);
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 700;
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+    background-clip: border-box;
+}
+
+/* KATHA TEXT */
+
+.reader-navbar .reader-logo > span:not(.logo-icon) {
+    color: #F7F2FF;
+    background: none;
+    -webkit-text-fill-color: #F7F2FF;
+}
+
+/* VERSE HIGHLIGHT */
+
+.reader-navbar .reader-logo .logo-highlight {
+    color: #C6A8FF;
+    background: none;
+    -webkit-text-fill-color: #C6A8FF;
+}
+
+@media (max-width: 520px) {
+    .reader-navbar .reader-logo {
+        font-size: 19px;
+        gap: 9px;
+    }
+
+    .reader-navbar .reader-logo .logo-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 11px;
+        font-size: 21px;
+    }
+}
