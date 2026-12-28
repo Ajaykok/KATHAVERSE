@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setActiveNavigation();
     updateUserNavigation();
     setupLogout();
+    setupBecomeWriter();
 
     console.log("KathaVerse Navigation Initialized!");
 
@@ -183,5 +184,35 @@ function navigateTo(page) {
         window.location.href = page;
 
     }
+
+}
+/* ==========================================
+   BECOME A WRITER NAVIGATION
+========================================== */
+
+function setupBecomeWriter() {
+
+    const becomeWriterBtn =
+        document.getElementById("becomeWriterBtn");
+
+    if (!becomeWriterBtn) return;
+
+    becomeWriterBtn.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const user = getLoggedInUser();
+
+        if (user) {
+
+            window.location.href = "writer-dashboard.html";
+
+        } else {
+
+            window.location.href = "register.html";
+
+        }
+
+    });
 
 }
