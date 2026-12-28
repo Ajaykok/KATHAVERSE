@@ -1,6 +1,7 @@
 
 /* ==========================================
    KATHAVERSE - PARTICLE FORMATION V2
+   INTRO SHOW ONLY ON FIRST VISIT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -8,6 +9,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const intro = document.getElementById("kathaverse-intro");
 
     if (!intro) return;
+
+    // CHECK INTRO STATUS
+    if (localStorage.getItem("kathaverseIntroPlayed") === "true") {
+        intro.remove();
+        return;
+    }
+
+    // SAVE INTRO STATUS
+    localStorage.setItem("kathaverseIntroPlayed", "true");
 
     const canvas = document.getElementById("intro-particles");
     const ctx = canvas ? canvas.getContext("2d") : null;
@@ -38,11 +48,13 @@ document.addEventListener("DOMContentLoaded", function () {
         canvas.style.height = window.innerHeight + "px";
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
         createTargets();
     }
 
-    // Generate a K-shaped particle target
+    // GENERATE K-SHAPED PARTICLE TARGET
     function createTargets() {
+
         if (!canvas || !ctx) return;
 
         targets = [];
@@ -60,74 +72,97 @@ document.addEventListener("DOMContentLoaded", function () {
         const top = centerY - size;
         const bottom = centerY + size;
 
-        // Vertical line of K
+        // Vertical Line of K
         for (let i = 0; i <= 40; i++) {
+
             const y = top + (bottom - top) * i / 40;
+
             targets.push({
                 x: left,
                 y: y
             });
         }
 
-        // Upper diagonal
+        // Upper Diagonal
         for (let i = 0; i <= 25; i++) {
+
             const t = i / 25;
+
             targets.push({
                 x: left + (right - left) * t,
                 y: centerY - (size * t)
             });
         }
 
-        // Lower diagonal
+        // Lower Diagonal
         for (let i = 0; i <= 25; i++) {
+
             const t = i / 25;
+
             targets.push({
                 x: left + (right - left) * t,
                 y: centerY + (size * t)
             });
         }
 
-        // Create more points around K for fuller formation
+        // Fuller Particle Formation
         const base = [...targets];
 
         base.forEach(function (point) {
+
             targets.push({
-                x: point.x + (Math.random() - .5) * 7,
-                y: point.y + (Math.random() - .5) * 7
+                x: point.x + (Math.random() - 0.5) * 7,
+                y: point.y + (Math.random() - 0.5) * 7
             });
+
         });
 
-        // Create particles only once
+        // CREATE PARTICLES
         if (particles.length === 0) {
+
             particles = targets.map(function (target) {
+
                 return {
                     x: Math.random() * window.innerWidth,
                     y: Math.random() * window.innerHeight,
                     targetX: target.x,
                     targetY: target.y,
                     size: Math.random() * 2.5 + 1,
-                    speed: Math.random() * .035 + .025,
-                    alpha: Math.random() * .6 + .4,
+                    speed: Math.random() * 0.035 + 0.025,
+                    alpha: Math.random() * 0.6 + 0.4,
                     phase: Math.random() * Math.PI * 2
                 };
+
             });
+
         } else {
+
             particles.forEach(function (particle, index) {
+
                 const target = targets[index % targets.length];
+
                 particle.targetX = target.x;
                 particle.targetY = target.y;
+
             });
+
         }
     }
 
+    // DRAW PARTICLE ANIMATION
     function drawParticles(time) {
+
         if (!ctx || closed || reducedMotion) return;
 
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.clearRect(
+            0,
+            0,
+            window.innerWidth,
+            window.innerHeight
+        );
 
         const elapsed = time - startTime;
 
-        // Particles begin forming K after 0.7 seconds
         const formation = Math.min(
             1,
             Math.max(0, (elapsed - 700) / 1900)
@@ -135,14 +170,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         particles.forEach(function (particle) {
 
-            const floatX = Math.sin(time * .001 + particle.phase) * 3;
-            const floatY = Math.cos(time * .0012 + particle.phase) * 3;
+            const floatX =
+                Math.sin(time * 0.001 + particle.phase) * 3;
+
+            const floatY =
+                Math.cos(time * 0.0012 + particle.phase) * 3;
 
             const targetX = particle.targetX + floatX;
             const targetY = particle.targetY + floatY;
 
-            particle.x += (targetX - particle.x) * particle.speed * 1.5;
-            particle.y += (targetY - particle.y) * particle.speed * 1.5;
+            particle.x +=
+                (targetX - particle.x) * particle.speed * 1.5;
+
+            particle.y +=
+                (targetY - particle.y) * particle.speed * 1.5;
 
             const distance = Math.hypot(
                 particle.x - targetX,
@@ -151,9 +192,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const opacity = particle.alpha *
                 (0.45 + formation * 0.55) *
-                Math.min(1, Math.max(.2, distance / 30));
+                Math.min(1, Math.max(0.2, distance / 30));
 
             ctx.beginPath();
+
             ctx.arc(
                 particle.x,
                 particle.y,
@@ -162,10 +204,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 Math.PI * 2
             );
 
-            ctx.fillStyle = `rgba(202, 160, 255, ${opacity})`;
+            ctx.fillStyle =
+                `rgba(202, 160, 255, ${opacity})`;
+
             ctx.shadowBlur = 12;
             ctx.shadowColor = "#a66bff";
+
             ctx.fill();
+
         });
 
         ctx.shadowBlur = 0;
@@ -173,10 +219,13 @@ document.addEventListener("DOMContentLoaded", function () {
         animationFrame = requestAnimationFrame(drawParticles);
     }
 
+    // CLOSE INTRO
     function closeIntro() {
+
         if (closed) return;
 
         closed = true;
+
         clearTimeout(autoCloseTimer);
 
         cancelAnimationFrame(animationFrame);
@@ -184,28 +233,35 @@ document.addEventListener("DOMContentLoaded", function () {
         intro.classList.add("intro-hidden");
 
         setTimeout(function () {
+
             if (intro.parentNode) {
                 intro.remove();
             }
+
         }, 850);
     }
 
+    // ENTER BUTTON
     if (enterButton) {
         enterButton.addEventListener("click", closeIntro);
     }
 
+    // SKIP BUTTON
     if (skipButton) {
         skipButton.addEventListener("click", closeIntro);
     }
 
+    // START ANIMATION
     if (canvas && ctx && !reducedMotion) {
+
         resizeCanvas();
+
         animationFrame = requestAnimationFrame(drawParticles);
 
         window.addEventListener("resize", resizeCanvas);
     }
 
-    // Auto close after 8 seconds
+    // AUTO CLOSE AFTER 8 SECONDS
     autoCloseTimer = setTimeout(closeIntro, 8000);
 
 });
