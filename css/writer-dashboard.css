@@ -532,3 +532,81 @@
         height: 38px;
     }
 }
+
+/* =====================================
+   STORY ACTION BUTTONS
+===================================== */
+
+.story-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* Common Button Style */
+
+.story-action-link,
+.delete-story-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    min-width: 58px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* VIEW BUTTON */
+
+.story-action-link {
+    background: rgba(149, 101, 245, 0.12);
+    color: #C6A8FF;
+    border: 1px solid #9565F5;
+}
+
+.story-action-link:hover {
+    background: #9565F5;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* EDIT BUTTON */
+
+.edit-story-link {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60A5FA;
+    border: 1px solid #3B82F6;
+}
+
+.edit-story-link:hover {
+    background: #3B82F6;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* DELETE BUTTON */
+
+.delete-story-btn {
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid #EF4444;
+    font-family: inherit;
+}
+
+.delete-story-btn:hover {
+    background: #EF4444;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.story-action-link:focus-visible,
+.delete-story-btn:focus-visible {
+    outline: 2px solid #C6A8FF;
+    outline-offset: 3px;
+}

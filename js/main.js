@@ -96,7 +96,7 @@ function getHomeStories() {
     const uniqueStories = [];
     const usedIds = new Set();
 
-    combined.forEach((story, index) => {
+    combined.forEach((story) => {
 
         if (!story || typeof story !== "object") return;
 
@@ -476,6 +476,52 @@ function renderFeaturedStories(stories) {
 
 
 /* =====================================
+   DYNAMIC HOME PAGE STATISTICS
+===================================== */
+
+function updateHomeStatistics(stories) {
+
+    const totalStories = document.getElementById("totalStories");
+    const totalWriters = document.getElementById("totalWriters");
+    const totalColleges = document.getElementById("totalColleges");
+
+    // Count unique writers
+    const writers = new Set(
+        stories
+            .map(story => (story.author || "").trim().toLowerCase())
+            .filter(author => author !== "")
+    );
+
+    // Count unique colleges
+    const colleges = new Set(
+        stories
+            .map(story => (story.college || "").trim().toLowerCase())
+            .filter(college => college !== "")
+    );
+
+    // Update statistics
+    if (totalStories) {
+        totalStories.textContent = stories.length;
+    }
+
+    if (totalWriters) {
+        totalWriters.textContent = writers.size;
+    }
+
+    if (totalColleges) {
+        totalColleges.textContent = colleges.size;
+    }
+
+    console.log("Home Statistics Updated:", {
+        stories: stories.length,
+        writers: writers.size,
+        colleges: colleges.size
+    });
+
+}
+
+
+/* =====================================
    RENDER COMPLETE HOME PAGE
 ===================================== */
 
@@ -488,6 +534,9 @@ function renderHomePage() {
     renderTrendingStories(stories);
 
     renderFeaturedStories(stories);
+
+    // Update actual website statistics
+    updateHomeStatistics(stories);
 
     console.log("Home Page Stories:", stories.length);
 

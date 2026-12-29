@@ -10,14 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!intro) return;
 
-    // CHECK INTRO STATUS
-    if (localStorage.getItem("kathaverseIntroPlayed") === "true") {
-        intro.remove();
-        return;
-    }
+   if (sessionStorage.getItem("kathaverseIntroPlayed") === "true") {
+    intro.remove();
+    return;
+}
 
-    // SAVE INTRO STATUS
-    localStorage.setItem("kathaverseIntroPlayed", "true");
+sessionStorage.setItem("kathaverseIntroPlayed", "true");
 
     const canvas = document.getElementById("intro-particles");
     const ctx = canvas ? canvas.getContext("2d") : null;

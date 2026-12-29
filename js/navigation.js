@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateUserNavigation();
     setupLogout();
     setupBecomeWriter();
+    setupStartJourney();
 
     console.log("KathaVerse Navigation Initialized!");
 
@@ -36,10 +37,7 @@ function setActiveNavigation() {
 
         const linkPage = href.split("/").pop().toLowerCase();
 
-        link.classList.toggle(
-            "active",
-            linkPage === currentPage
-        );
+        link.classList.toggle("active", linkPage === currentPage);
 
     });
 
@@ -71,7 +69,6 @@ function getLoggedInUser() {
     } catch (error) {
 
         console.error("User Session Error:", error);
-
         return null;
 
     }
@@ -114,7 +111,6 @@ function updateUserNavigation() {
 
         const dropdownUserEmail =
             document.getElementById("dropdownUserEmail");
-
 
         if (navUserName) {
             navUserName.textContent = displayName;
@@ -163,7 +159,6 @@ function setupLogout() {
         if (!confirmLogout) return;
 
         localStorage.removeItem("kathaverse-demo-user");
-
         sessionStorage.removeItem("kathaverse-demo-user");
 
         window.location.href = "index.html";
@@ -180,12 +175,12 @@ function setupLogout() {
 function navigateTo(page) {
 
     if (typeof page === "string" && page.trim()) {
-
         window.location.href = page;
-
     }
 
 }
+
+
 /* ==========================================
    BECOME A WRITER NAVIGATION
 ========================================== */
@@ -204,13 +199,37 @@ function setupBecomeWriter() {
         const user = getLoggedInUser();
 
         if (user) {
-
             window.location.href = "writer-dashboard.html";
-
         } else {
-
             window.location.href = "register.html";
+        }
 
+    });
+
+}
+
+
+/* ==========================================
+   START YOUR JOURNEY NAVIGATION
+========================================== */
+
+function setupStartJourney() {
+
+    const startJourneyBtn =
+        document.getElementById("startJourneyBtn");
+
+    if (!startJourneyBtn) return;
+
+    startJourneyBtn.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const user = getLoggedInUser();
+
+        if (user) {
+            window.location.href = "writer-dashboard.html";
+        } else {
+            window.location.href = "register.html";
         }
 
     });
